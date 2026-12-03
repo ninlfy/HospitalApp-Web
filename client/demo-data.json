@@ -1,0 +1,670 @@
+{
+  "roles": [
+    {
+      "id": 1,
+      "name": "Администратор"
+    },
+    {
+      "id": 2,
+      "name": "Сотрудник"
+    }
+  ],
+  "specialties": [
+    {
+      "id": 1,
+      "name": "Терапия"
+    },
+    {
+      "id": 2,
+      "name": "Кардиология"
+    },
+    {
+      "id": 3,
+      "name": "Неврология"
+    },
+    {
+      "id": 4,
+      "name": "Офтальмология"
+    }
+  ],
+  "chronics": [
+    {
+      "id": 1,
+      "name": "Артериальная гипертензия"
+    },
+    {
+      "id": 2,
+      "name": "Сахарный диабет"
+    },
+    {
+      "id": 3,
+      "name": "Бронхиальная астма"
+    }
+  ],
+  "dispensaries": [
+    {
+      "id": 1,
+      "name": "Состоит на учёте"
+    },
+    {
+      "id": 2,
+      "name": "Не состоит"
+    }
+  ],
+  "doctors": [
+    {
+      "id": 1,
+      "lastName": "Морозова",
+      "firstName": "Елена",
+      "patronymic": "Сергеевна",
+      "specialtyId": 1
+    },
+    {
+      "id": 2,
+      "lastName": "Волков",
+      "firstName": "Андрей",
+      "patronymic": "Петрович",
+      "specialtyId": 2
+    },
+    {
+      "id": 3,
+      "lastName": "Орлова",
+      "firstName": "Мария",
+      "patronymic": "Алексеевна",
+      "specialtyId": 3
+    },
+    {
+      "id": 4,
+      "lastName": "Лебедев",
+      "firstName": "Илья",
+      "patronymic": "Олегович",
+      "specialtyId": 1
+    },
+    {
+      "id": 5,
+      "lastName": "Зайцева",
+      "firstName": "Ольга",
+      "patronymic": "Ивановна",
+      "specialtyId": 4
+    }
+  ],
+  "offices": [
+    {
+      "id": 1,
+      "number": 101,
+      "doctorId": 1
+    },
+    {
+      "id": 2,
+      "number": 102,
+      "doctorId": 2
+    },
+    {
+      "id": 3,
+      "number": 103,
+      "doctorId": 3
+    },
+    {
+      "id": 4,
+      "number": 104,
+      "doctorId": 4
+    },
+    {
+      "id": 5,
+      "number": 105,
+      "doctorId": 5
+    }
+  ],
+  "schedules": [
+    {
+      "id": 1,
+      "time": "09:00"
+    },
+    {
+      "id": 2,
+      "time": "09:30"
+    },
+    {
+      "id": 3,
+      "time": "10:00"
+    },
+    {
+      "id": 4,
+      "time": "10:30"
+    },
+    {
+      "id": 5,
+      "time": "11:00"
+    },
+    {
+      "id": 6,
+      "time": "11:30"
+    },
+    {
+      "id": 7,
+      "time": "12:00"
+    },
+    {
+      "id": 8,
+      "time": "12:30"
+    },
+    {
+      "id": 9,
+      "time": "13:00"
+    },
+    {
+      "id": 10,
+      "time": "13:30"
+    },
+    {
+      "id": 11,
+      "time": "14:00"
+    },
+    {
+      "id": 12,
+      "time": "14:30"
+    },
+    {
+      "id": 13,
+      "time": "15:00"
+    },
+    {
+      "id": 14,
+      "time": "15:30"
+    },
+    {
+      "id": 15,
+      "time": "16:00"
+    },
+    {
+      "id": 16,
+      "time": "16:30"
+    }
+  ],
+  "patients": [
+    {
+      "id": 1,
+      "lastName": "Иванов",
+      "firstName": "Александр",
+      "patronymic": "Сергеевич",
+      "birthDate": "1975-04-12",
+      "snils": "10000000000",
+      "chronicId": null,
+      "dispensaryId": 1
+    },
+    {
+      "id": 2,
+      "lastName": "Петрова",
+      "firstName": "Марина",
+      "patronymic": "Викторовна",
+      "birthDate": "1978-04-12",
+      "snils": "10000000001",
+      "chronicId": 2,
+      "dispensaryId": 2
+    },
+    {
+      "id": 3,
+      "lastName": "Смирнов",
+      "firstName": "Дмитрий",
+      "patronymic": "Андреевич",
+      "birthDate": "1981-04-12",
+      "snils": "10000000002",
+      "chronicId": 3,
+      "dispensaryId": 1
+    },
+    {
+      "id": 4,
+      "lastName": "Кузнецова",
+      "firstName": "Ирина",
+      "patronymic": "Олеговна",
+      "birthDate": "1984-04-12",
+      "snils": "10000000003",
+      "chronicId": 1,
+      "dispensaryId": 2
+    },
+    {
+      "id": 5,
+      "lastName": "Попов",
+      "firstName": "Михаил",
+      "patronymic": "Иванович",
+      "birthDate": "1987-04-12",
+      "snils": "10000000004",
+      "chronicId": null,
+      "dispensaryId": 1
+    },
+    {
+      "id": 6,
+      "lastName": "Новикова",
+      "firstName": "Татьяна",
+      "patronymic": "Павловна",
+      "birthDate": "1990-04-12",
+      "snils": "10000000005",
+      "chronicId": 3,
+      "dispensaryId": 2
+    },
+    {
+      "id": 7,
+      "lastName": "Фёдоров",
+      "firstName": "Алексей",
+      "patronymic": "Игоревич",
+      "birthDate": "1993-04-12",
+      "snils": "10000000006",
+      "chronicId": 1,
+      "dispensaryId": 1
+    },
+    {
+      "id": 8,
+      "lastName": "Васильева",
+      "firstName": "Наталья",
+      "patronymic": "Алексеевна",
+      "birthDate": "1996-04-12",
+      "snils": "10000000007",
+      "chronicId": 2,
+      "dispensaryId": 2
+    }
+  ],
+  "appointments": [
+    {
+      "id": 1,
+      "patientId": 1,
+      "doctorId": 1,
+      "officeId": 1,
+      "scheduleId": 1,
+      "date": "2026-01-05"
+    },
+    {
+      "id": 2,
+      "patientId": 2,
+      "doctorId": 2,
+      "officeId": 2,
+      "scheduleId": 2,
+      "date": "2026-02-05"
+    },
+    {
+      "id": 3,
+      "patientId": 3,
+      "doctorId": 3,
+      "officeId": 3,
+      "scheduleId": 3,
+      "date": "2026-03-05"
+    },
+    {
+      "id": 4,
+      "patientId": 4,
+      "doctorId": 4,
+      "officeId": 4,
+      "scheduleId": 4,
+      "date": "2026-04-05"
+    },
+    {
+      "id": 5,
+      "patientId": 5,
+      "doctorId": 1,
+      "officeId": 1,
+      "scheduleId": 5,
+      "date": "2026-05-05"
+    },
+    {
+      "id": 6,
+      "patientId": 6,
+      "doctorId": 2,
+      "officeId": 2,
+      "scheduleId": 6,
+      "date": "2026-06-05"
+    },
+    {
+      "id": 7,
+      "patientId": 7,
+      "doctorId": 3,
+      "officeId": 3,
+      "scheduleId": 7,
+      "date": "2026-07-05"
+    },
+    {
+      "id": 8,
+      "patientId": 8,
+      "doctorId": 4,
+      "officeId": 4,
+      "scheduleId": 8,
+      "date": "2026-08-05"
+    },
+    {
+      "id": 9,
+      "patientId": 1,
+      "doctorId": 1,
+      "officeId": 1,
+      "scheduleId": 9,
+      "date": "2026-09-05"
+    },
+    {
+      "id": 10,
+      "patientId": 2,
+      "doctorId": 2,
+      "officeId": 2,
+      "scheduleId": 10,
+      "date": "2026-10-05"
+    },
+    {
+      "id": 11,
+      "patientId": 3,
+      "doctorId": 3,
+      "officeId": 3,
+      "scheduleId": 11,
+      "date": "2026-11-05"
+    },
+    {
+      "id": 12,
+      "patientId": 4,
+      "doctorId": 4,
+      "officeId": 4,
+      "scheduleId": 12,
+      "date": "2026-12-05"
+    },
+    {
+      "id": 13,
+      "patientId": 5,
+      "doctorId": 1,
+      "officeId": 1,
+      "scheduleId": 13,
+      "date": "2026-01-06"
+    },
+    {
+      "id": 14,
+      "patientId": 6,
+      "doctorId": 2,
+      "officeId": 2,
+      "scheduleId": 14,
+      "date": "2026-02-06"
+    },
+    {
+      "id": 15,
+      "patientId": 7,
+      "doctorId": 3,
+      "officeId": 3,
+      "scheduleId": 15,
+      "date": "2026-03-06"
+    },
+    {
+      "id": 16,
+      "patientId": 8,
+      "doctorId": 4,
+      "officeId": 4,
+      "scheduleId": 16,
+      "date": "2026-04-06"
+    },
+    {
+      "id": 17,
+      "patientId": 1,
+      "doctorId": 1,
+      "officeId": 1,
+      "scheduleId": 1,
+      "date": "2026-05-06"
+    },
+    {
+      "id": 18,
+      "patientId": 2,
+      "doctorId": 2,
+      "officeId": 2,
+      "scheduleId": 2,
+      "date": "2026-06-06"
+    },
+    {
+      "id": 19,
+      "patientId": 3,
+      "doctorId": 3,
+      "officeId": 3,
+      "scheduleId": 3,
+      "date": "2026-07-06"
+    },
+    {
+      "id": 20,
+      "patientId": 4,
+      "doctorId": 4,
+      "officeId": 4,
+      "scheduleId": 4,
+      "date": "2026-08-06"
+    },
+    {
+      "id": 21,
+      "patientId": 5,
+      "doctorId": 1,
+      "officeId": 1,
+      "scheduleId": 5,
+      "date": "2026-09-06"
+    },
+    {
+      "id": 22,
+      "patientId": 6,
+      "doctorId": 2,
+      "officeId": 2,
+      "scheduleId": 6,
+      "date": "2026-10-06"
+    },
+    {
+      "id": 23,
+      "patientId": 7,
+      "doctorId": 3,
+      "officeId": 3,
+      "scheduleId": 7,
+      "date": "2026-11-06"
+    },
+    {
+      "id": 24,
+      "patientId": 8,
+      "doctorId": 4,
+      "officeId": 4,
+      "scheduleId": 8,
+      "date": "2026-12-06"
+    },
+    {
+      "id": 25,
+      "patientId": 1,
+      "doctorId": 1,
+      "officeId": 1,
+      "scheduleId": 9,
+      "date": "2026-01-07"
+    },
+    {
+      "id": 26,
+      "patientId": 2,
+      "doctorId": 2,
+      "officeId": 2,
+      "scheduleId": 10,
+      "date": "2026-02-07"
+    },
+    {
+      "id": 27,
+      "patientId": 3,
+      "doctorId": 3,
+      "officeId": 3,
+      "scheduleId": 11,
+      "date": "2026-03-07"
+    },
+    {
+      "id": 28,
+      "patientId": 4,
+      "doctorId": 4,
+      "officeId": 4,
+      "scheduleId": 12,
+      "date": "2026-04-07"
+    },
+    {
+      "id": 29,
+      "patientId": 5,
+      "doctorId": 1,
+      "officeId": 1,
+      "scheduleId": 13,
+      "date": "2026-05-07"
+    },
+    {
+      "id": 30,
+      "patientId": 6,
+      "doctorId": 2,
+      "officeId": 2,
+      "scheduleId": 14,
+      "date": "2026-06-07"
+    },
+    {
+      "id": 31,
+      "patientId": 7,
+      "doctorId": 3,
+      "officeId": 3,
+      "scheduleId": 15,
+      "date": "2026-07-07"
+    },
+    {
+      "id": 32,
+      "patientId": 8,
+      "doctorId": 4,
+      "officeId": 4,
+      "scheduleId": 16,
+      "date": "2026-08-07"
+    },
+    {
+      "id": 33,
+      "patientId": 1,
+      "doctorId": 1,
+      "officeId": 1,
+      "scheduleId": 1,
+      "date": "2026-09-07"
+    },
+    {
+      "id": 34,
+      "patientId": 2,
+      "doctorId": 2,
+      "officeId": 2,
+      "scheduleId": 2,
+      "date": "2026-10-07"
+    },
+    {
+      "id": 35,
+      "patientId": 3,
+      "doctorId": 3,
+      "officeId": 3,
+      "scheduleId": 3,
+      "date": "2026-11-07"
+    },
+    {
+      "id": 36,
+      "patientId": 4,
+      "doctorId": 4,
+      "officeId": 4,
+      "scheduleId": 4,
+      "date": "2026-12-07"
+    },
+    {
+      "id": 37,
+      "patientId": 5,
+      "doctorId": 1,
+      "officeId": 1,
+      "scheduleId": 5,
+      "date": "2025-01-08"
+    },
+    {
+      "id": 38,
+      "patientId": 6,
+      "doctorId": 2,
+      "officeId": 2,
+      "scheduleId": 6,
+      "date": "2025-02-08"
+    },
+    {
+      "id": 39,
+      "patientId": 7,
+      "doctorId": 3,
+      "officeId": 3,
+      "scheduleId": 7,
+      "date": "2025-03-08"
+    },
+    {
+      "id": 40,
+      "patientId": 8,
+      "doctorId": 4,
+      "officeId": 4,
+      "scheduleId": 8,
+      "date": "2025-04-08"
+    },
+    {
+      "id": 41,
+      "patientId": 1,
+      "doctorId": 1,
+      "officeId": 1,
+      "scheduleId": 9,
+      "date": "2025-05-08"
+    },
+    {
+      "id": 42,
+      "patientId": 2,
+      "doctorId": 2,
+      "officeId": 2,
+      "scheduleId": 10,
+      "date": "2025-06-08"
+    },
+    {
+      "id": 43,
+      "patientId": 3,
+      "doctorId": 3,
+      "officeId": 3,
+      "scheduleId": 11,
+      "date": "2025-07-08"
+    },
+    {
+      "id": 44,
+      "patientId": 4,
+      "doctorId": 4,
+      "officeId": 4,
+      "scheduleId": 12,
+      "date": "2025-08-08"
+    },
+    {
+      "id": 45,
+      "patientId": 5,
+      "doctorId": 1,
+      "officeId": 1,
+      "scheduleId": 13,
+      "date": "2025-09-08"
+    },
+    {
+      "id": 46,
+      "patientId": 6,
+      "doctorId": 2,
+      "officeId": 2,
+      "scheduleId": 14,
+      "date": "2025-10-08"
+    },
+    {
+      "id": 47,
+      "patientId": 7,
+      "doctorId": 3,
+      "officeId": 3,
+      "scheduleId": 15,
+      "date": "2025-11-08"
+    },
+    {
+      "id": 48,
+      "patientId": 8,
+      "doctorId": 4,
+      "officeId": 4,
+      "scheduleId": 16,
+      "date": "2025-12-08"
+    }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "lastName": "Администратор",
+      "firstName": "Демо",
+      "patronymic": "",
+      "username": "admin",
+      "roleId": 1
+    },
+    {
+      "id": 2,
+      "lastName": "Соколова",
+      "firstName": "Анна",
+      "patronymic": "Игоревна",
+      "username": "employee",
+      "roleId": 2
+    }
+  ]
+}

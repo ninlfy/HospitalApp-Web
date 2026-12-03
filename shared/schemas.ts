@@ -1,0 +1,11 @@
+import { z } from 'zod';
+const name = z.string().trim().min(1,'Обязательное поле').max(50,'Не более 50 символов');
+export const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/,'Введите дату').refine(v => !isNaN(Date.parse(v)) && new Date(v).toISOString().slice(0,10)===v,'Некорректная дата');
+export const person = {lastName:name,firstName:name,patronymic:z.string().trim().max(50).default('')};
+export const patientSchema = z.object({...person,birthDate:date,snils:z.string().transform(s=>s.replace(/\D/g,'')).pipe(z.string().length(11,'СНИЛС должен содержать 11 цифр')),chronicId:z.number().int().positive().nullable(),dispensaryId:z.number().int().min(1).max(2)});
+export const userSchema = z.object({...person,username:z.string().trim().min(3,'Минимум 3 символа').max(50),password:z.string().min(8,'Минимум 8 символов').max(128),roleId:z.number().int().min(1).max(2)});
+export const doctorSchema = z.object({...person,specialtyId:z.number().int().positive()});
+export const officeSchema = z.object({number:z.number().int().positive(),doctorId:z.number().int().positive()});
+export const scheduleSchema = z.object({time:z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/,'Формат ЧЧ:ММ')});
+export const appointmentSchema = z.object({patientId:z.number().int().positive(),doctorId:z.number().int().positive(),officeId:z.number().int().positive(),scheduleId:z.number().int().positive(),date});
+export type User = {id:number;firstName:string;lastName:string;patronymic:string;username:string;roleId:number};

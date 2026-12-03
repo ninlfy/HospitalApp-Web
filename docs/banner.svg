@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340">
+<defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#142940"/><stop offset="1" stop-color="#274c70"/></linearGradient></defs>
+<rect width="1200" height="340" rx="16" fill="url(#g)"/>
+<g fill="none" stroke="#6a91b5" opacity=".2"><circle cx="1110" cy="50" r="170"/><circle cx="1110" cy="50" r="240"/><circle cx="1110" cy="50" r="310"/></g>
+<rect x="64" y="58" width="48" height="48" rx="10" fill="#466f96"/><path d="M88 69v26M75 82h26" stroke="white" stroke-width="7"/>
+<text x="130" y="94" fill="white" font-family="Segoe UI,Arial,sans-serif" font-size="34" font-weight="700" letter-spacing="3">HOSPITAL<tspan fill="#9cbedb">.</tspan></text>
+<text x="64" y="178" fill="white" font-family="Segoe UI,Arial,sans-serif" font-size="37" font-weight="600">Организация приёма.</text>
+<text x="64" y="225" fill="#b7cfe2" font-family="Segoe UI,Arial,sans-serif" font-size="37" font-weight="600">Внимание к пациенту.</text>
+<text x="64" y="290" fill="#91aec7" font-family="Segoe UI,Arial,sans-serif" font-size="14" letter-spacing="3">VUE · TYPESCRIPT · SQLITE</text>
+<g transform="translate(880 157)"><rect width="215" height="110" rx="10" fill="#ffffff" opacity=".08"/><path d="M22 60h32l15-24 20 49 23-68 22 43h59" fill="none" stroke="#9bc2dc" stroke-width="4" stroke-linejoin="round"/><circle cx="193" cy="60" r="5" fill="#a5d3c4"/></g>
+</svg>

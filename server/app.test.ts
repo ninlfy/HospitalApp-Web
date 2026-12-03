@@ -1,0 +1,46 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import request from 'supertest';
+import {mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {openDb} from './db.js';
+import {seed} from './seed.js';
+import {createApp} from './app.js';
+test('Полный цикл API: роли, данные, запись, отчёты и перезапуск',async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'hospital-test-'));const path=join(dir,'test.sqlite');let db=openDb(path);
+ try{
+ assert.equal(seed(db),true);assert.equal(seed(db),false);
+ const app=createApp(db),admin=request.agent(app),staff=request.agent(app);
+ await request(app).get('/api/patients').expect(401);
+ await admin.post('/api/auth/login').send({username:'admin',password:'wrong'}).expect(401);
+ const login=await admin.post('/api/auth/login').send({username:'admin',password:'Admin123!'}).expect(200);assert.match(login.headers['set-cookie'][0],/HttpOnly/);assert.equal(login.body.passwordHash,undefined);
+ await staff.post('/api/auth/login').send({username:'employee',password:'Employee123!'}).expect(200);
+ await staff.get('/api/users').expect(403);await admin.get('/api/patients').expect(403);
+ const users=await admin.get('/api/users').expect(200);assert.equal(JSON.stringify(users.body).includes('password'),false);
+ await admin.post('/api/users').send({lastName:'Тестов',firstName:'Иван',patronymic:'',username:'test',password:'Strong123!',roleId:2}).expect(201);
+ await admin.post('/api/users').send({lastName:'Другой',firstName:'Иван',patronymic:'',username:'test',password:'Strong123!',roleId:2}).expect(409);
+ const doctor=(await admin.post('/api/doctors').send({lastName:'Тестовый',firstName:'Врач',patronymic:'',specialtyId:1}).expect(201)).body.id;
+ const office=(await admin.post('/api/offices').send({number:501,doctorId:doctor}).expect(201)).body.id;
+ await admin.post('/api/schedules').send({time:'09:15'}).expect(409);await admin.post('/api/schedules').send({time:'25:00'}).expect(400);await admin.post('/api/schedules').send({time:'18:00'}).expect(201);
+ const data={lastName:'Ёлкина',firstName:'Анна',patronymic:'',birthDate:'1990-02-15',snils:'999-888-777 66',chronicId:1,dispensaryId:1};
+ const patient=(await staff.post('/api/patients').send(data).expect(201)).body.id;
+ await staff.post('/api/patients').send(data).expect(409);
+ const duplicate=await staff.post('/api/patients').send({...data,snils:'99988877765'}).expect(201);assert.ok(duplicate.body.warning);
+ await staff.put('/api/patients/'+duplicate.body.id).send({...data,snils:'99988877764',firstName:'Алёна'}).expect(200);
+ const search=await staff.get('/api/patients?q='+encodeURIComponent('ёлкина')).expect(200);assert.equal(search.body.length,2);
+ const slots=await staff.get(`/api/availability?doctorId=${doctor}&date=2026-10-02`).expect(200);const slot=slots.body[0].id;
+ const booking={patientId:patient,doctorId:doctor,officeId:office,scheduleId:slot,date:'2026-10-02'};
+ await staff.post('/api/appointments').send({...booking,officeId:1}).expect(400);
+ const responses=await Promise.all([staff.post('/api/appointments').send(booking),staff.post('/api/appointments').send(booking)]);assert.deepEqual(responses.map(r=>r.status).sort(),[201,409]);
+ const occupied=await staff.get(`/api/availability?doctorId=${doctor}&date=2026-10-02`);assert.equal(occupied.body.find((s:any)=>s.id===slot).available,0);
+ await staff.delete('/api/patients/'+patient).expect(409);await staff.delete('/api/patients/'+duplicate.body.id).expect(200);
+ const report=await staff.get('/api/reports/workload?year=2026&month=10').expect(200);assert.equal(report.body.rows.find((r:any)=>r.id===doctor).periodCount,1);assert.equal(report.body.rows.find((r:any)=>r.id===5).periodCount,0);
+ const chronic=await staff.get('/api/reports/chronic?chronicId=1').expect(200);assert.ok(chronic.body.rows.every((r:any)=>r.disease==='Артериальная гипертензия'));assert.equal(chronic.body.chart[0].value,chronic.body.rows.length);
+ const incidence=await staff.get('/api/reports/incidence?year=2026&month=10').expect(200);const expected=db.prepare("SELECT COUNT(*) n FROM appointments WHERE date LIKE '2026-10-%'").get() as {n:number};assert.equal(incidence.body.rows[0].count,expected.n);
+ const empty=await staff.get('/api/reports/incidence?year=1900').expect(200);assert.deepEqual(empty.body.rows,[]);
+ await staff.post('/api/patients').send({...data,birthDate:'2026-02-30'}).expect(400);
+ await staff.post('/api/auth/logout').expect(200);await staff.get('/api/auth/me').expect(401);
+ db.close();db=openDb(path);assert.ok(db.prepare('SELECT 1 FROM patients WHERE id=?').get(patient));assert.ok(db.prepare('SELECT 1 FROM appointments WHERE doctorId=?').get(doctor));
+ }finally{db.close();rmSync(dir,{recursive:true,force:true});}
+});
